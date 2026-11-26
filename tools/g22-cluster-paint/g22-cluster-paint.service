@@ -1,0 +1,13 @@
+[Unit]
+Description=G22 instrument vehicle paint palette
+DefaultDependencies=no
+After=persistency-fs.target
+RequiresMountsFor=/var/opt /mnt/dataro
+Before=hmi.service
+ConditionPathExists=/var/opt/g22-cluster-paint/enabled
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/node /var/opt/g22-cluster-paint/apply.js
+RemainAfterExit=yes
+TimeoutStartSec=10
